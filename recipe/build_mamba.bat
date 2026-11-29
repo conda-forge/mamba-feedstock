@@ -20,6 +20,7 @@ if /I "%PKG_NAME%" == "libmamba" (
         %CMAKE_ARGS% ^
         -D BUILD_SHARED=ON ^
         -D BUILD_LIBMAMBA=ON ^
+        -D LIBMAMBA_CXX_STANDARD=23 ^
         -D BUILD_MAMBA_PACKAGE=ON ^
         -D BUILD_LIBMAMBAPY=OFF ^
         -D BUILD_MAMBA=OFF ^

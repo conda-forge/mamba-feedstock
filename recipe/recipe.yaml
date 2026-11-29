@@ -1,6 +1,6 @@
 context:
   version: "2.10.0"
-  build_number: 4
+  build_number: 5
 
 recipe:
   name: mamba-split
@@ -12,6 +12,7 @@ source:
   patches:
     # backport https://github.com/mamba-org/mamba/pull/4443
     - patches/0001-Restored-PackageInfo-bindings-to-fix-downstream-brea.patch
+    - patches/0002-Make-libmamba-C-standard-configurable.patch
 
 build:
   number: ${{ build_number }}

@@ -1,0 +1,29 @@
+Subject: [PATCH] Make the libmamba C++ standard configurable
+
+The libmamba target hardcodes CXX_STANDARD 20, which overrides
+CMAKE_CXX_STANDARD. winreg >=15 uses C++23 std::expected, so on Windows
+libmamba has to be compiled as C++23. Add a LIBMAMBA_CXX_STANDARD cache
+variable (default 20) so the standard can be raised from the command line.
+
+Not upstream.
+---
+--- a/libmamba/CMakeLists.txt
++++ b/libmamba/CMakeLists.txt
+@@ -33,6 +33,8 @@
+ set(LIBMAMBA_SOURCE_DIR ${CMAKE_CURRENT_SOURCE_DIR}/src)
+ set(LIBMAMBA_DATA_DIR ${CMAKE_CURRENT_SOURCE_DIR}/data)
+ 
++set(LIBMAMBA_CXX_STANDARD 20 CACHE STRING "C++ standard used to compile libmamba")
++
+ # Versioning
+ # ===========
+ file(
+@@ -475,7 +477,7 @@
+     set_target_properties(
+         ${target_name}
+         PROPERTIES
+-            CXX_STANDARD 20
++            CXX_STANDARD ${LIBMAMBA_CXX_STANDARD}
+             CXX_STANDARD_REQUIRED YES
+             CXX_EXTENSIONS NO
+     )
