@@ -43,4 +43,4 @@ zip_keys:
 - - pybind11
   - pybind11_abi
 zstd:
-- '1.5'
+- '1.6'
