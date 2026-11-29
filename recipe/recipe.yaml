@@ -51,6 +51,7 @@ outputs:
         - fmt
         - zstd
         - simdjson
+        # winreg is a header only library with no runtime implications
         # winreg 15 uses C++23 std::expected; libmamba builds with C++20
         - ${{ "winreg <15" if win }}
         - if: osx
