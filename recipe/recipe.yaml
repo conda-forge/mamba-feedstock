@@ -1,6 +1,6 @@
 context:
   version: "2.10.0"
-  build_number: 4
+  build_number: 5
 
 recipe:
   name: mamba-split
@@ -51,7 +51,9 @@ outputs:
         - fmt
         - zstd
         - simdjson
-        - ${{ "winreg" if win }}
+        # winreg is a header only library with no runtime implications
+        # winreg 15 uses C++23 std::expected; libmamba builds with C++20
+        - ${{ "winreg <15" if win }}
         - if: osx
           then:
             - howardhinnant_date
