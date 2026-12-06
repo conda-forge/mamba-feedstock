@@ -31,7 +31,7 @@ python:
 python_min:
 - '3.11'
 simdjson:
-- '5.3'
+- '5.4'
 spdlog:
 - '1.17'
 target_platform:
